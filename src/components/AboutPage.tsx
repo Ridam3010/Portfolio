@@ -48,7 +48,7 @@ export default function AboutPage({ theme = "dark" }: AboutPageProps) {
       setDownloadSuccess(true);
       
       const link = document.createElement("a");
-      link.href = "/ridamResume.pdf";
+      link.href = `${(import.meta as any).env.BASE_URL || '/'}${"ridamResume.pdf"}`;
       link.download = "Ridam_Baranwal_Resume.pdf";
       document.body.appendChild(link);
       link.click();

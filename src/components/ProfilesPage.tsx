@@ -249,7 +249,7 @@ export default function ProfilesPage({ theme = "dark" }: ProfilesPageProps) {
 
         {/* ── Resume ── */}
         <motion.a
-          href="/ridamResume.pdf"
+          href={`${(import.meta as any).env.BASE_URL || '/'}${"ridamResume.pdf"}`}
           target="_blank" rel="noreferrer"
           initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.22 }}
           className={`${card} p-5 ${cv}`}
