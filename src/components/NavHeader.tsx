@@ -34,22 +34,55 @@ export default function NavHeader({
   };
 
   return (
-    <nav className="absolute top-0 left-0 w-full p-6 md:p-8 flex flex-col md:flex-row gap-4 md:gap-0 justify-between items-center z-50">
-      {/* Brand logo */}
-      <a
-        href="#"
-        onClick={handleLogoClick}
-        className={`text-xs tracking-[0.4em] font-bold uppercase border-b pb-1 transition-all ${
-          isLight
-            ? "text-neutral-900 border-neutral-300 hover:border-neutral-900"
-            : "text-[#F0F0F0] border-white/20 hover:border-white"
-        }`}
-      >
-        Home
-      </a>
+    <nav className="absolute top-0 left-0 w-full p-4 sm:p-6 md:p-8 flex flex-col md:flex-row gap-4 md:gap-0 justify-between items-center z-50">
+      {/* Brand logo and mobile controls container */}
+      <div className="w-full md:w-auto flex justify-between items-center px-2">
+        <a
+          href="#"
+          onClick={handleLogoClick}
+          className={`text-xs tracking-[0.4em] font-bold uppercase border-b pb-1 transition-all ${
+            isLight
+              ? "text-neutral-900 border-neutral-300 hover:border-neutral-900"
+              : "text-[#F0F0F0] border-white/20 hover:border-white"
+          }`}
+        >
+          Home
+        </a>
+
+        {/* Mobile-only theme/lock indicators */}
+        <div className="flex md:hidden items-center gap-2">
+          {onToggleTheme && (
+            <button
+              onClick={onToggleTheme}
+              className={`w-8 h-8 border rounded-full flex items-center justify-center cursor-pointer transition-all duration-300 ${
+                isLight
+                  ? "border-neutral-300 text-neutral-700 bg-neutral-100/30"
+                  : "border-white/20 text-white/70 bg-white/5"
+              }`}
+            >
+              {isLight ? <Moon className="w-3.5 h-3.5" /> : <Sun className="w-3.5 h-3.5" />}
+            </button>
+          )}
+
+          <button
+            onClick={onToggleLock}
+            className={`w-8 h-8 border rounded-full flex items-center justify-center cursor-pointer transition-all duration-300 ${
+              isUnlocked
+                ? isLight
+                  ? "border-green-600 bg-green-100/40 text-green-700"
+                  : "border-green-500/50 bg-green-500/10 text-green-400"
+                : isLight
+                ? "border-neutral-300 text-neutral-700 bg-neutral-100/30"
+                : "border-white/20 text-white/70 bg-white/5"
+            }`}
+          >
+            {isUnlocked ? <Unlock className="w-3.5 h-3.5" /> : <Lock className="w-3.5 h-3.5" />}
+          </button>
+        </div>
+      </div>
 
       {/* Navigation links */}
-      <div className="flex flex-wrap justify-center gap-6 md:gap-12 text-[10px] tracking-[0.3em] uppercase">
+      <div className="flex flex-wrap justify-center gap-4 sm:gap-6 md:gap-12 text-[9px] sm:text-[10px] tracking-wider sm:tracking-[0.3em] uppercase">
         {navItems.map((item) => {
           const isActive = currentPage === item.id;
           return (
@@ -75,8 +108,8 @@ export default function NavHeader({
         })}
       </div>
 
-      {/* Right-aligned Theme Switcher and Lock Controls */}
-      <div className="flex items-center gap-3">
+      {/* Desktop-only Theme Switcher and Lock Controls */}
+      <div className="hidden md:flex items-center gap-3">
         {/* Light/Dark mode switcher */}
         {onToggleTheme && (
           <div className="relative group">

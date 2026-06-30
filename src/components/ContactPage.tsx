@@ -20,12 +20,22 @@ export default function ContactPage({ theme = "dark" }: ContactPageProps) {
     setSending(true);
     setSentSuccess(false);
 
-    // Simulate safe email transmission relay loading
+    const subject = encodeURIComponent(`Portfolio Contact: ${formData.name}`);
+    const body = encodeURIComponent(
+      `Name: ${formData.name}\n` +
+      `Email: ${formData.email}\n` +
+      `Category: ${formData.projectType || "Not Specified"}\n\n` +
+      `Message:\n${formData.message}`
+    );
+
+    // Redirect to local mail client
+    window.location.href = `mailto:ridambaranwal30@gmail.com?subject=${subject}&body=${body}`;
+
     setTimeout(() => {
       setSending(false);
       setSentSuccess(true);
       setFormData({ name: "", email: "", projectType: "", message: "" });
-    }, 2000);
+    }, 1000);
   };
 
   const projectTypes = [
