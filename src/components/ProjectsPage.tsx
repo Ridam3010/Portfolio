@@ -388,7 +388,7 @@ export default function ProjectsPage({ theme = "dark", isUnlocked = false, reque
                       {proj.image && (
                         <div className={`w-full overflow-hidden rounded-xl mb-4 ${isExpanded ? "h-52 sm:h-64" : "h-36 sm:h-44"} transition-all duration-500`}>
                           <img
-                            src={proj.image}
+                            src={`${(import.meta as any).env.BASE_URL || '/'}${proj.image.replace(/^\//, '')}`}
                             alt={proj.title}
                             className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
                           />
@@ -679,7 +679,7 @@ export default function ProjectsPage({ theme = "dark", isUnlocked = false, reque
                                 {proj.image && (
                                   <div className="w-full h-44 overflow-hidden rounded-xl mb-2">
                                     <img
-                                      src={proj.image}
+                                      src={`${(import.meta as any).env.BASE_URL || '/'}${proj.image.replace(/^\//, '')}`}
                                       alt={proj.title}
                                       className="w-full h-full object-cover object-center"
                                     />
