@@ -33,7 +33,7 @@ git init
 git add .
 git commit -m "Initial commit"
 ```
-Create a new public repository on GitHub (e.g. named `portfolio`), then run:
+Create a new public repository on GitHub (e.g. named `Portfolio`), then run:
 ```bash
 git remote add origin https://github.com/YOUR_GITHUB_USERNAME/YOUR_REPO_NAME.git
 git branch -M main
