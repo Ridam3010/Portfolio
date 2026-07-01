@@ -83,7 +83,7 @@ export default function App() {
 
   const handlePinSubmit = (e: FormEvent) => {
     e.preventDefault();
-    if (pinInput === "2026" || pinInput === "1234") {
+    if (pinInput === "2026" || pinInput === "0240") {
       setIsUnlocked(true);
       setShowPinModal(false);
       setSystemAlert("Developer compilation mode initialized");
